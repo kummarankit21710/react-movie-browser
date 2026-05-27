@@ -1,0 +1,11 @@
+@tailwind base;
+
+/*This is the base style similar to css reset */
+
+@tailwind components;
+
+/* This is the component style */
+
+@tailwind utilities;
+
+/*This is the utility style */
