@@ -1,14 +1,21 @@
 import React from "react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import genreids from "../constants"; // by default if we not mention file name it will take index.js file
+import { WatchListContext } from "../context/WatchListCont";
 
 function WatchList() {
   //prettier-ignore
 
-  const [watchList,setWatchList]=useState([]);
+  //const [watchList,setWatchList]=useState([]);
+  //watchlistcontext will return an object as we do destructuring of object
+  const {watchList,setWatchList}=useContext(WatchListContext);
   const [search, setSearch] = useState("");
-  const [genreList, setGenreList] = useState(["All Genres","Thriller","Action",]);
-  const [currGenre, setCurrGenre] = useState(["All Genres"]);
+  const [genreList, setGenreList] = useState([
+    "All Genres",
+    "Thriller",
+    "Action",
+  ]);
+  const [currGenre, setCurrGenre] = useState("All Genres");
 
   const handleSearch = (e) => {
     setSearch(e.target.value);
@@ -18,12 +25,12 @@ function WatchList() {
     setCurrGenre(genre);
   };
 
-  useEffect(() => {
-    const moviesFromLocalStorage = JSON.parse(localStorage.getItem("movies"));
-    if (moviesFromLocalStorage) {
-      setWatchList(moviesFromLocalStorage);
-    }
-  }, []);
+  // useEffect(() => {
+  //   const moviesFromLocalStorage = JSON.parse(localStorage.getItem("movies"));
+  //   if (moviesFromLocalStorage) {
+  //     setWatchList(moviesFromLocalStorage);
+  //   }
+  // }, []);
 
   useEffect(() => {
     //there can be 10 movies belonging to thriller,action,comedy
@@ -61,8 +68,8 @@ function WatchList() {
     <>
       <div className="flex justify-center m-4 gap-2">
          {genreList.map((genre)=>{
-          const isActive = currGenre===genre;
-          const baseStyles= "flex justify-center item-center h-[3rem] w-[8rem] rounded-lg text-white font-bold hover:cursor-pointer ";
+          const isActive = currGenre==genre;
+          const baseStyles= "flex justify-center items-center h-[3rem] w-[8rem] rounded-lg text-white font-bold hover:cursor-pointer ";
           const bgColor= isActive ? "bg-blue-400" : "bg-gray-400/50";
           return (<div onClick={()=>handleFilter(genre)} className={`${baseStyles} ${bgColor}`}>{genre}</div>)
 

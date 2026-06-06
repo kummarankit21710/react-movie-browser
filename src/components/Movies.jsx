@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import Pagination from "./Pagination";
 import Moviecard from "./Moviecard";
 import axios from "axios";
+import { WatchListContext } from "../context/WatchListCont";
 
 function Movies() {
+  // prettier - ignore;
   /*const [movies, setMovies] = useState([
     {
       url: `https://www.shutterstock.com/blog/wp-content/uploads/sites/5/2020/07/trendy-background-ideas-cover.jpg`,
@@ -29,22 +31,27 @@ function Movies() {
 
   const [movies, setMovies] = useState([]);
   const [pageNo, setPageNo] = useState(1);
-  const [watchList, setWatchList] = useState([]);
+  //const [watchList, setWatchList] = useState([]);
+  // const data = useContext(WatchListContext);
+  // console.log("data", data); // return an object containing all property name
+  // here just give name of prop which you want it will come to that only order of element not matter
+  const { watchList, addToWatchList, setWatchlist, removeFromWatchList } =
+    useContext(WatchListContext);
 
-  useEffect(() => {
+  /*useEffect(() => {
     const moviesFromLocalStorage = JSON.parse(localStorage.getItem("movies"));
     if (moviesFromLocalStorage) {
       setWatchList(moviesFromLocalStorage);
     }
-  }, []);
+  }, []);*/
 
-  const addToWatchList = (movieObj) => {
+  /*const addToWatchList = (movieObj) => {
     const updatedWatchList = [...watchList, movieObj]; // or watchList.concat(movieObj)
     setWatchList(updatedWatchList);
     localStorage.setItem("movies", JSON.stringify(updatedWatchList));
-  };
+  };*/
 
-  const removeFromWatchList = (movieObj) => {
+  /*const removeFromWatchList = (movieObj) => {
     const filteredWatchList = watchList.filter((movie) => {
       return movie.id !== movieObj.id;
     });
@@ -55,6 +62,7 @@ function Movies() {
   };
 
   console.log("Watchlist", watchList);
+  */
 
   useEffect(() => {
     axios

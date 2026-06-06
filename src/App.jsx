@@ -7,15 +7,18 @@ import NavBar from "./components/NavBar";
 import WatchList from "./components/WatchList";
 import Home from "./components/Home";
 import { Routes, Route } from "react-router-dom";
+import WatchListContextWrapper from "./context/WatchListCont";
 
 function App() {
   return (
     <>
       <NavBar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/watchlist" element={<WatchList />} />
-      </Routes>
+      <WatchListContextWrapper>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/watchlist" element={<WatchList />} />
+        </Routes>
+      </WatchListContextWrapper>
     </>
   );
 }
